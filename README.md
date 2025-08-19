@@ -1,347 +1,302 @@
-# 🚀 SellOut EasyTrack
+# Asteria
 
-Sistema de controle de vendas com interface moderna em Java, integração com MySQL e geração de relatórios gráficos interativos.
 
-![Java](https://img.shields.io/badge/Java-11+-ED8B00?style=for-the-badge&logo=java&logoColor=white)
-![Swing](https://img.shields.io/badge/Swing-UI-green?style=for-the-badge)
-![MySQL](https://img.shields.io/badge/MySQL-00758F?style=for-the-badge&logo=mysql&logoColor=white)
-![FlatLaf](https://img.shields.io/badge/FlatLaf-3.6-blue?style=for-the-badge)
-![JFreeChart](https://img.shields.io/badge/JFreeChart-1.5.3-purple?style=for-the-badge)
-![Maven](https://img.shields.io/badge/Maven-Automated-red?style=for-the-badge)
 
----
 
-## 📋 Descrição
+## 🚀 Sobre o Projeto
 
-O **SellOut EasyTrack** é uma aplicação desktop corporativa desenvolvida em **Java Swing com FlatLaf**, utilizando arquitetura **MVC + DAO**, integração real com banco de dados **MySQL** via JDBC, e geração de relatórios com gráficos profissionais usando **JFreeChart**.
+**Asteria** (anteriormente conhecido como **SellOutEasyTrack**) é uma aplicação desktop robusta desenvolvida em Java, projetada para otimizar a gestão de vendas. Com uma interface intuitiva e moderna, construída com FlatLaf, o sistema permite o controle completo do ciclo de vida das vendas, desde o registro até a análise detalhada. Ele se integra a um banco de dados MySQL para persistência de dados e utiliza a linguagem R para gerar visualizações gráficas dinâmicas, oferecendo insights valiosos sobre o desempenho de vendas.
 
-O sistema permite:
+Este projeto é ideal para pequenas e médias empresas que buscam uma solução eficiente para monitorar e analisar suas operações de vendas.
 
-- Registro de vendas reais.
-- Visualização de relatórios e gráficos de desempenho.
-- Exportação de relatórios em **CSV**.
-- Interface moderna, amigável e responsiva.
 
----
 
-## 💻 Tecnologias Utilizadas
 
-| Tecnologia        | Descrição                                         |
-|-------------------|--------------------------------------------------|
-| Java 11+          | Linguagem principal do projeto                   |
-| Swing + FlatLaf   | Interface gráfica moderna e refinada                       |
-| MySQL 8+          | Banco de dados relacional                        |
-| JDBC              | Conexão Java com MySQL                         |
-| JFreeChart        | Geração de gráficos dinâmicos e profissionais |
-| Maven             | Gerenciamento automatizado de dependências      |
+## ✨ Funcionalidades Principais
 
----
+- **Gestão Completa de Vendas:** Crie, visualize, atualize e exclua registros de vendas de forma eficiente.
+- **Dashboard Interativo:** Obtenha uma visão geral do desempenho de vendas com gráficos e métricas gerados dinamicamente através da integração com R.
+- **Relatórios Detalhados:** Gere relatórios abrangentes para análises aprofundadas e tomada de decisões estratégicas.
+- **Persistência de Dados:** Todos os dados são armazenados de forma segura em um banco de dados MySQL.
+- **Interface de Usuário Moderna:** Desfrute de uma experiência de usuário agradável e intuitiva, graças à biblioteca FlatLaf.
 
-## 🎯 Funcionalidades
 
-- ✅ Registro de vendas
-- ✅ Dashboard moderno com cards e gráficos integrados
-- ✅ Geração de relatórios gráficos em tela
-- ✅ Exportação de dados para **CSV**  
-- ✅ Conexão real com banco de dados MySQL
-- ✅ Interface moderna com FlatLaf  
 
----
 
-## 📁 Estrutura de Pastas
+## 🛠️ Tecnologias e Ferramentas
 
-```
-SellOutEasy/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   ├── controller/
-│       │   ├── dao/
-│       │   ├── model/
-│       │   ├── util/
-│       │   └── view/
-│       └── resources/
-├── pom.xml
-└── README.md
-```
+O projeto Asteria é construído com um conjunto robusto de tecnologias para garantir performance, escalabilidade e uma ótima experiência de usuário:
 
----
+-   **Linguagem de Programação:** Java 11
+-   **Gerenciamento de Dependências:** Apache Maven
+-   **Banco de Dados:** MySQL (com `mysql-connector-j` para conexão)
+-   **Interface Gráfica (UI):** FlatLaf (para um design moderno e plano)
+-   **Testes:** JUnit 5
+-   **Análise de Dados e Gráficos:** Integração com a linguagem R para visualizações de dados.
 
-## 🛠️ Requisitos
 
-- Java JDK 11 ou superior  
-- MySQL ou MariaDB  
-- Maven instalado  
 
----
 
-## 🗃️ Configuração do Banco de Dados
+## ⚙️ Como Rodar o Projeto
 
-### Script SQL
+Para colocar o Asteria em funcionamento em sua máquina, siga os passos abaixo:
 
-```sql
--- ===============================================
--- SCRIPT COMPLETO DE CONFIGURAÇÃO DO MYSQL
--- SellOut EasyTrack - Versão 2.0
--- ===============================================
+### Pré-requisitos
 
--- Remove database se já existir (cuidado em produção!)
-DROP DATABASE IF EXISTS SellOutEasyTrack_SQL;
+Certifique-se de ter os seguintes softwares instalados e configurados:
 
--- Cria o database com configurações otimizadas
-CREATE DATABASE SellOutEasyTrack_SQL 
-CHARACTER SET utf8mb4 
-COLLATE utf8mb4_unicode_ci;
+-   **Java Development Kit (JDK) 11 ou superior:** Essencial para compilar e executar a aplicação Java.
+-   **Apache Maven:** Utilizado para gerenciar as dependências do projeto e o processo de build.
+-   **Servidor MySQL:** O banco de dados onde as informações de vendas serão armazenadas. Você pode usar o MySQL Community Server, XAMPP, WAMP, MAMP ou Docker.
+-   **R (Linguagem de Programação Estatística):** Necessário para a geração dos gráficos e relatórios. Baixe em [https://cran.r-project.org/](https://cran.r-project.org/).
+-   **RStudio (Opcional, mas recomendado):** Facilita a instalação de pacotes R e a execução de scripts. Baixe em [https://posit.co/downloads/](https://posit.co/downloads/).
 
--- Usar o database
-USE SellOutEasyTrack_SQL;
+### Configuração do Banco de Dados
 
--- ===============================================
--- CRIAÇÃO DA TABELA VENDAS (OTIMIZADA)
--- ===============================================
+1.  **Execute o Script SQL:**
+    O projeto inclui um script SQL completo para configurar o banco de dados. Abra seu cliente MySQL (MySQL Workbench, DBeaver, linha de comando, etc.) e execute o conteúdo do arquivo `SellOutEasyTrack_SQL.sql` (que foi fornecido como `pasted_content.txt`):
+    ```sql
+    -- Conteúdo do arquivo pasted_content.txt (renomeie para SellOutEasyTrack_SQL.sql)
+    -- ===============================================
+    -- SCRIPT COMPLETO DE CONFIGURAÇÃO DO MYSQL
+    -- SellOut EasyTrack - Versão 2.0
+    -- ===============================================
 
-CREATE TABLE vendas (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    produto VARCHAR(100) NOT NULL,
-    quantidade INT NOT NULL CHECK (quantidade > 0),
-    valor_unitario DECIMAL(10,2) NOT NULL CHECK (valor_unitario > 0),
-    data_venda DATE NOT NULL DEFAULT (CURRENT_DATE),
-    data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    
-    -- Índices para melhor performance
-    INDEX idx_produto (produto),
-    INDEX idx_data_venda (data_venda),
-    INDEX idx_produto_data (produto, data_venda)
-) ENGINE=InnoDB 
-  CHARACTER SET utf8mb4 
-  COLLATE utf8mb4_unicode_ci
-  COMMENT=\'Tabela de vendas do sistema SellOut EasyTrack\';
+    -- Remove database se já existir (cuidado em produção!)
+    DROP DATABASE IF EXISTS SellOutEasyTrack_SQL;
 
--- ===============================================
--- CRIAÇÃO DE USUÁRIO ESPECÍFICO (RECOMENDADO)
--- ===============================================
+    -- Cria o database com configurações otimizadas
+    CREATE DATABASE SellOutEasyTrack_SQL 
+    CHARACTER SET utf8mb4 
+    COLLATE utf8mb4_unicode_ci;
 
--- Remove usuário se já existir
-DROP USER IF EXISTS \'sellout_user\'@\'localhost\';
+    -- Usar o database
+    USE SellOutEasyTrack_SQL;
 
--- Cria usuário específico para a aplicação
-CREATE USER \'sellout_user\'@\'localhost\' IDENTIFIED BY \'COLOQUE_AQUI_A_SENHA_DO_ENV\';
+    -- ===============================================
+    -- CRIAÇÃO DA TABELA VENDAS (OTIMIZADA)
+    -- ===============================================
 
--- Concede privilégios específicos
-GRANT SELECT, INSERT, UPDATE, DELETE ON SellOutEasyTrack_SQL.* TO \'sellout_user\'@\'localhost\';
+    CREATE TABLE vendas (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        produto VARCHAR(100) NOT NULL,
+        quantidade INT NOT NULL CHECK (quantidade > 0),
+        valor_unitario DECIMAL(10,2) NOT NULL CHECK (valor_unitario > 0),
+        data_venda DATE NOT NULL DEFAULT (CURRENT_DATE),
+        data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        
+        -- Índices para melhor performance
+        INDEX idx_produto (produto),
+        INDEX idx_data_venda (data_venda),
+        INDEX idx_produto_data (produto, data_venda)
+    ) ENGINE=InnoDB 
+      CHARACTER SET utf8mb4 
+      COLLATE utf8mb4_unicode_ci
+      COMMENT=\'Tabela de vendas do sistema SellOut EasyTrack\';
 
--- Aplica as mudanças
-FLUSH PRIVILEGES;
+    -- ===============================================
+    -- CRIAÇÃO DE USUÁRIO ESPECÍFICO (RECOMENDADO)
+    -- ===============================================
 
--- ===============================================
--- DADOS DE EXEMPLO PARA TESTE
--- ===============================================
+    -- Remove usuário se já existir
+    DROP USER IF EXISTS \'sellout_user\'@\'localhost\';
 
-INSERT INTO vendas (produto, quantidade, valor_unitario, data_venda) VALUES
-(\'Notebook Dell\', 2, 2500.00, \'2024-01-15\'),
-(\'Mouse Logitech\', 5, 85.50, \'2024-01-16\'),
-(\'Teclado Mecânico\', 3, 320.00, \'2024-01-17\'),
-(\'Monitor 24"\', 1, 899.99, \'2024-01-18\'),
-(\'Smartphone Samsung\', 4, 1200.00, \'2024-01-19\'),
-(\'Tablet Apple\', 2, 2800.00, \'2024-01-20\'),
-(\'Fone Bluetooth\', 8, 150.00, \'2024-01-21\'),
-(\'Carregador USB-C\', 10, 45.90, \'2024-01-22\'),
-(\'SSD 1TB\', 3, 480.00, \'2024-01-23\'),
-(\'Webcam HD\', 6, 220.00, \'2024-01-24\');
+    -- Cria usuário específico para a aplicação
+    CREATE USER \'sellout_user\'@\'localhost\' IDENTIFIED BY \'COLOQUE_AQUI_A_SENHA_DO_ENV\';
 
--- ===============================================
--- VIEWS ÚTEIS PARA RELATÓRIOS
--- ===============================================
+    -- Concede privilégios específicos
+    GRANT SELECT, INSERT, UPDATE, DELETE ON SellOutEasyTrack_SQL.* TO \'sellout_user\'@\'localhost\';
 
--- View para produtos mais vendidos
-CREATE VIEW vw_produtos_mais_vendidos AS
-SELECT 
-    produto,
-    SUM(quantidade) as total_quantidade,
-    SUM(quantidade * valor_unitario) as total_vendas,
-    AVG(valor_unitario) as preco_medio,
-    COUNT(*) as numero_vendas
-FROM vendas 
-GROUP BY produto 
-ORDER BY total_quantidade DESC;
+    -- Aplica as mudanças
+    FLUSH PRIVILEGES;
 
--- View para vendas mensais
-CREATE VIEW vw_vendas_mensais AS
-SELECT 
-    YEAR(data_venda) as ano,
-    MONTH(data_venda) as mes,
-    MONTHNAME(data_venda) as nome_mes,
-    COUNT(*) as total_vendas,
-    SUM(quantidade) as total_produtos,
-    SUM(quantidade * valor_unitario) as faturamento
-FROM vendas 
-GROUP BY YEAR(data_venda), MONTH(data_venda)
-ORDER BY ano DESC, mes DESC;
+    -- ===============================================
+    -- DADOS DE EXEMPLO PARA TESTE
+    -- ===============================================
 
--- ===============================================
--- PROCEDURES ÚTEIS
--- ===============================================
+    INSERT INTO vendas (produto, quantidade, valor_unitario, data_venda) VALUES
+    (\'Notebook Dell\', 2, 2500.00, \'2024-01-15\'),
+    (\'Mouse Logitech\', 5, 85.50, \'2024-01-16\'),
+    (\'Teclado Mecânico\', 3, 320.00, \'2024-01-17\'),
+    (\'Monitor 24\"\', 1, 899.99, \'2024-01-18\'),
+    (\'Smartphone Samsung\', 4, 1200.00, \'2024-01-19\'),
+    (\'Tablet Apple\', 2, 2800.00, \'2024-01-20\'),
+    (\'Fone Bluetooth\', 8, 150.00, \'2024-01-21\'),
+    (\'Carregador USB-C\', 10, 45.90, \'2024-01-22\'),
+    (\'SSD 1TB\', 3, 480.00, \'2024-01-23\'),
+    (\'Webcam HD\', 6, 220.00, \'2024-01-24\');
 
-DELIMITER //
+    -- ===============================================
+    -- VIEWS ÚTEIS PARA RELATÓRIOS
+    -- ===============================================
 
--- Procedure para calcular estatísticas gerais
-CREATE PROCEDURE sp_estatisticas_gerais()
-BEGIN
+    -- View para produtos mais vendidos
+    CREATE VIEW vw_produtos_mais_vendidos AS
     SELECT 
+        produto,
+        SUM(quantidade) as total_quantidade,
+        SUM(quantidade * valor_unitario) as total_vendas,
+        AVG(valor_unitario) as preco_medio,
+        COUNT(*) as numero_vendas
+    FROM vendas 
+    GROUP BY produto 
+    ORDER BY total_quantidade DESC;
+
+    -- View para vendas mensais
+    CREATE VIEW vw_vendas_mensais AS
+    SELECT 
+        YEAR(data_venda) as ano,
+        MONTH(data_venda) as mes,
+        MONTHNAME(data_venda) as nome_mes,
         COUNT(*) as total_vendas,
-        SUM(quantidade) as total_produtos_vendidos,
-        SUM(quantidade * valor_unitario) as faturamento_total,
-        AVG(quantidade * valor_unitario) as ticket_medio,
-        MIN(data_venda) as primeira_venda,
-        MAX(data_venda) as ultima_venda
-    FROM vendas;
-END //
+        SUM(quantidade) as total_produtos,
+        SUM(quantidade * valor_unitario) as faturamento
+    FROM vendas 
+    GROUP BY YEAR(data_venda), MONTH(data_venda)
+    ORDER BY ano DESC, mes DESC;
 
--- Procedure para limpeza de dados antigos (se necessário)
-CREATE PROCEDURE sp_limpar_vendas_antigas(IN dias_antigos INT)
-BEGIN
-    DELETE FROM vendas 
-    WHERE data_venda < DATE_SUB(CURDATE(), INTERVAL dias_antigos DAY);
-    
-    SELECT ROW_COUNT() as registros_removidos;
-END //
+    -- ===============================================
+    -- PROCEDURES ÚTEIS
+    -- ===============================================
 
-DELIMITER ;
+    DELIMITER //
 
--- ===============================================
--- VERIFICAÇÕES E TESTES
--- ===============================================
+    -- Procedure para calcular estatísticas gerais
+    CREATE PROCEDURE sp_estatisticas_gerais()
+    BEGIN
+        SELECT 
+            COUNT(*) as total_vendas,
+            SUM(quantidade) as total_produtos_vendidos,
+            SUM(quantidade * valor_unitario) as faturamento_total,
+            AVG(quantidade * valor_unitario) as ticket_medio,
+            MIN(data_venda) as primeira_venda,
+            MAX(data_venda) as ultima_venda
+        FROM vendas;
+    END //
 
--- Verificar se a tabela foi criada corretamente
-DESCRIBE vendas;
+    -- Procedure para limpeza de dados antigos (se necessário)
+    CREATE PROCEDURE sp_limpar_vendas_antigas(IN dias_antigos INT)
+    BEGIN
+        DELETE FROM vendas 
+        WHERE data_venda < DATE_SUB(CURDATE(), INTERVAL dias_antigos DAY);
+        
+        SELECT ROW_COUNT() as registros_removidos;
+    END //
 
--- Verificar dados inseridos
-SELECT COUNT(*) as total_registros FROM vendas;
+    DELIMITER ;
 
--- Testar view de produtos mais vendidos
-SELECT * FROM vw_produtos_mais_vendidos LIMIT 5;
+    -- ===============================================
+    -- VERIFICAÇÕES E TESTES
+    -- ===============================================
 
--- Testar procedure de estatísticas
-CALL sp_estatisticas_gerais();
+    -- Verificar se a tabela foi criada corretamente
+    DESCRIBE vendas;
 
--- ===============================================
--- INFORMAÇÕES DE CONEXÃO PARA O JAVA
--- ===============================================
+    -- Verificar dados inseridos
+    SELECT COUNT(*) as total_registros FROM vendas;
 
-/*
-CONFIGURAÇÃO PARA DBConnection.java:
+    -- Testar view de produtos mais vendidos
+    SELECT * FROM vw_produtos_mais_vendidos LIMIT 5;
 
-private static final String URL = "jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
-private static final String USER = "sellout_user";
-private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
+    -- Testar procedure de estatísticas
+    CALL sp_estatisticas_gerais();
 
-ALTERNATIVA (usando root):
-private static final String USER = "root";
-private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
-*/
+    -- ===============================================
+    -- INFORMAÇÕES DE CONEXÃO PARA O JAVA
+    -- ===============================================
 
--- ===============================================
--- COMANDOS DE VERIFICAÇÃO PARA TROUBLESHOOTING
--- ===============================================
+    /*
+    CONFIGURAÇÃO PARA DBConnection.java:
 
--- Verificar usuários criados
-SELECT User, Host FROM mysql.user WHERE User IN (\'sellout_user\', \'root\');
+    private static final String URL = "jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
+    private static final String USER = "sellout_user";
+    private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
 
--- Verificar privilégios do usuário
-SHOW GRANTS FOR \'sellout_user\'@\'localhost\';
+    ALTERNATIVA (usando root):
+    private static final String USER = "root";
+    private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
+    */
 
--- Verificar status da conexão
-SHOW STATUS LIKE \'Connections\';
+    -- ===============================================
+    -- COMANDOS DE VERIFICAÇÃO PARA TROUBLESHOOTING
+    -- ===============================================
 
--- Verificar configurações do servidor
-SHOW VARIABLES LIKE \'port\';
-SHOW VARIABLES LIKE \'socket\';
+    -- Verificar usuários criados
+    SELECT User, Host FROM mysql.user WHERE User IN (\'sellout_user\', \'root\');
 
--- ===============================================
--- SCRIPT CONCLUÍDO COM SUCESSO!
--- ===============================================
+    -- Verificar privilégios do usuário
+    SHOW GRANTS FOR \'sellout_user\'@\'localhost\';
 
-SELECT \'DATABASE CONFIGURADO COM SUCESSO!\' as status,
-       \'sellout_user criado\' as usuario,
-       \'Dados de exemplo inseridos\' as dados,
-       \'Views e procedures criadas\' as recursos;
-```
+    -- Verificar status da conexão
+    SHOW STATUS LIKE \'Connections\';
 
----
+    -- Verificar configurações do servidor
+    SHOW VARIABLES LIKE \'port\';
+    SHOW VARIABLES LIKE \'socket\';
 
-### 💡 Configuração da Conexão
+    -- ===============================================
+    -- SCRIPT CONCLUÍDO COM SUCESSO!
+    -- ===============================================
 
-No arquivo:
+    SELECT \'DATABASE CONFIGURADO COM SUCESSO!\' as status,
+           \'sellout_user criado\' as usuario,
+           \'Dados de exemplo inseridos\' as dados,
+           \'Views e procedures criadas\' as recursos;
+    ```
+    Este script irá criar o banco de dados `SellOutEasyTrack_SQL`, a tabela `vendas`, um usuário `sellout_user` com a senha `a senha definida no .env` e conceder as permissões necessárias. Ele também insere dados de exemplo e cria views e procedures úteis.
 
-```
-src/main/java/util/DBConnection.java
-```
+2.  **Configure as Credenciais do Banco de Dados no Java:**
+    Edite o arquivo `src/main/java/util/DBConnection.java` para refletir as credenciais do banco de dados configuradas pelo script SQL. Utilize as informações fornecidas no final do script SQL:
+    ```java
+    private static final String URL = "jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
+    private static final String USER = "sellout_user";
+    private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
+    ```
+    **Importante:** Se você optou por usar o usuário `root` (não recomendado para produção), ajuste `USER` e `PASSWORD` conforme sua configuração.
 
-Edite as credenciais:
+### Configuração do R
 
-```java
-private static final String URL = "jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
-private static final String USER = "sellout_user";
-private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
-```
+1.  **Instale os Pacotes R Necessários:**
+    O projeto utiliza a linguagem R para gerar gráficos. É crucial que os pacotes R necessários estejam instalados em seu ambiente R. Abra o R ou RStudio e execute o seguinte comando para instalar os pacotes essenciais:
+    ```R
+    install.packages("ggplot2")
+    install.packages("dplyr")
+    install.packages("jsonlite")
+    # Verifique os scripts R (temp_graph_script.R, teste_grafico.R) para quaisquer outros pacotes específicos.
+    ```
+    Você também pode executar o script `install-r-script.r` (se presente no projeto) para garantir que todas as dependências R sejam instaladas automaticamente.
 
----
+### Compilação e Execução
 
-## ▶️ Como Executar
+1.  **Navegue até o Diretório do Projeto:**
+    Abra seu terminal ou prompt de comando e navegue até o diretório raiz do projeto `Asteria` (onde o arquivo `pom.xml` está localizado):
+    ```bash
+    cd /caminho/para/o/seu/projeto/Asteria
+    ```
 
-1. Clone o repositório:
+2.  **Compile o Projeto com Maven:**
+    Execute o seguinte comando para compilar o projeto e baixar todas as dependências Java:
+    ```bash
+    mvn clean install
+    ```
 
-```bash
-git clone https://github.com/kimurinhakikii/SellOutEasy.git
-cd SellOutEasy
-```
+3.  **Execute a Aplicação:**
+    Após a compilação bem-sucedida, você pode iniciar a aplicação principal:
+    ```bash
+    mvn exec:java -Dexec.mainClass="Main"
+    ```
+    Alternativamente, para criar um arquivo JAR executável e rodá-lo (útil para distribuição):
+    ```bash
+    mvn package
+    java -jar target/SellOutEasy-1.0-SNAPSHOT-jar-with-dependencies.jar
+    ```
+    (O nome exato do arquivo JAR pode variar ligeiramente dependendo da versão e do `artifactId` configurado no `pom.xml`)
 
-2. Compile o projeto com Maven:
+Com esses passos, a aplicação Asteria estará pronta para ser utilizada em seu ambiente local.
 
-```bash
-mvn clean compile
-```
 
-3. Execute a aplicação:
 
-```bash
-mvn exec:java -Dexec.mainClass="Main"
-```
-
----
-
-## 📈 Relatórios e Gráficos
-
-- **Gráfico em tela**: Exibe gráfico de barras com desempenho mensal.
-- **Exportação CSV**: Exporta vendas registradas para arquivo ```.csv```
-
----
-
-## 📚 Padrões de Projeto Utilizados
-
-- **MVC** (Model-View-Controller)
-- **DAO** (Data Access Object)
-- **Singleton** (para conexão com o banco)
-- **POO completa** (encapsulamento, herança, polimorfismo, coleções, tratamento de exceções)
-
----
-
-## 📦 Bibliotecas (Gerenciadas via Maven)
-
-| Biblioteca        | Versão |
-|-------------------|--------|
-| FlatLaf           | 3.2    |
-| JFreeChart        | 1.5.3  |
-| MySQL Connector/J | 8.0.33 |
-
----
-
-## 📑 Licença
-
-Projeto desenvolvido para fins acadêmicos e demonstração de conceitos **POO completa e arquitetura em camadas** com foco em arquitetura Java robusta, integração com banco de dados, e interface amigável com recursos modernos de visualização.
-
----
 
 ## 🤝 Autores
 
@@ -351,4 +306,6 @@ Projeto desenvolvido para fins acadêmicos e demonstração de conceitos **POO c
 | André Flores     | [LinkedIn](https://www.linkedin.com/in/andréflores/) |
 | Roger Alencar    | [LinkedIn](https://www.linkedin.com/in/roger-alencar-it/) |
 | **Kevin Benevides** | [LinkedIn](https://www.linkedin.com/in/kevinbenevidesdasilva/) |
-| Arthur Corrêa | [LinkedIn](https://www.linkedin.com/in/arthurceicorrea/) | 
+| Arthur Corrêa | [LinkedIn](https://www.linkedin.com/in/arthurceicorrea/) |
+
+
