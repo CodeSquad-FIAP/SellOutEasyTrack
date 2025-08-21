@@ -23,7 +23,7 @@ public class DBConnection {
             "characterEncoding=UTF-8";
 
     // OPÇÃO 1: Usuário específico criado (RECOMENDADO)
-    private static final String USER = "root";
+    private static final String USER = "sellout_user";
     private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
 
     // OPÇÃO 2: Se preferir usar root (descomente as linhas abaixo e comente as de cima)
