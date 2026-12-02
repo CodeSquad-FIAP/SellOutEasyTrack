@@ -303,12 +303,10 @@ Com esses passos, a aplicação Asteria estará pronta para ser utilizada em seu
 
 ## 🤝 Autores
 
-| Nome             | LinkedIn |
-|------------------|----------|
-| Yasmin Kimura    | [LinkedIn](https://www.linkedin.com/in/yasmin-kimura-b374b72b7/) |
-| André Flores     | [LinkedIn](https://www.linkedin.com/in/andréflores/) |
-| Roger Alencar    | [LinkedIn](https://www.linkedin.com/in/roger-alencar-it/) |
-| **Kevin Benevides** | [LinkedIn](https://www.linkedin.com/in/kevinbenevidesdasilva/) |
-| Arthur Corrêa | [LinkedIn](https://www.linkedin.com/in/arthurceicorrea/) |
+- Yasmin Kimura
+- André Flores
+- Roger Alencar
+- Kevin Benevides
+- Arthur Corrêa
 
 
