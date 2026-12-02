@@ -103,6 +103,7 @@ Certifique-se de ter os seguintes softwares instalados e configurados:
     DROP USER IF EXISTS \'sellout_user\'@\'localhost\';
 
     -- Cria usuário específico para a aplicação
+    -- A senha NÃO fica no repositório: use a mesma que você colocou em DB_PASSWORD no .env
     CREATE USER \'sellout_user\'@\'localhost\' IDENTIFIED BY \'COLOQUE_AQUI_A_SENHA_DO_ENV\';
 
     -- Concede privilégios específicos
@@ -207,15 +208,13 @@ Certifique-se de ter os seguintes softwares instalados e configurados:
     -- ===============================================
 
     /*
-    CONFIGURAÇÃO PARA DBConnection.java:
+    CONFIGURAÇÃO PARA DBConnection.java (lê do .env, nada de senha no código):
 
-    private static final String URL = "jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
-    private static final String USER = "sellout_user";
-    private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
+    DB_URL=jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
+    DB_USER=sellout_user
+    DB_PASSWORD=<a mesma senha que você usou no CREATE USER acima>
 
-    ALTERNATIVA (usando root):
-    private static final String USER = "root";
-    private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
+    Copie `.env.example` para `.env` na raiz do projeto e preencha. O `.env` está no .gitignore.
     */
 
     -- ===============================================
@@ -244,16 +243,20 @@ Certifique-se de ter os seguintes softwares instalados e configurados:
            \'Dados de exemplo inseridos\' as dados,
            \'Views e procedures criadas\' as recursos;
     ```
-    Este script irá criar o banco de dados `SellOutEasyTrack_SQL`, a tabela `vendas`, um usuário `sellout_user` com a senha `a senha definida no .env` e conceder as permissões necessárias. Ele também insere dados de exemplo e cria views e procedures úteis.
+    Este script irá criar o banco de dados `SellOutEasyTrack_SQL`, a tabela `vendas`, um usuário `sellout_user` (com a senha que você definir no `.env`) e conceder as permissões necessárias. Ele também insere dados de exemplo e cria views e procedures úteis.
 
-2.  **Configure as Credenciais do Banco de Dados no Java:**
-    Edite o arquivo `src/main/java/util/DBConnection.java` para refletir as credenciais do banco de dados configuradas pelo script SQL. Utilize as informações fornecidas no final do script SQL:
-    ```java
-    private static final String URL = "jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
-    private static final String USER = "sellout_user";
-    private static final String PASSWORD = "COLOQUE_AQUI_A_SENHA_DO_ENV";
+2.  **Configure as Credenciais do Banco de Dados no `.env`:**
+    Copie `.env.example` para `.env` na raiz do projeto e preencha com as mesmas credenciais do script SQL. `DBConnection.java` já lê `DB_URL`, `DB_USER` e `DB_PASSWORD` desse arquivo — nada de senha no código:
+    ```bash
+    cp .env.example .env
     ```
-    **Importante:** Se você optou por usar o usuário `root` (não recomendado para produção), ajuste `USER` e `PASSWORD` conforme sua configuração.
+    ```dotenv
+    DB_URL=jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
+    DB_USER=sellout_user
+    DB_PASSWORD=<a senha que você usou no CREATE USER>
+    DB_NAME=SellOutEasyTrack_SQL
+    ```
+    **Importante:** se você optou por usar o usuário `root` (não recomendado para produção), ajuste `DB_USER` e `DB_PASSWORD` conforme sua configuração. O `.env` está no `.gitignore`: nunca comite esse arquivo.
 
 ### Configuração do R
 
