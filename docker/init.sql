@@ -76,5 +76,5 @@ SELECT
     SUM(quantidade) as total_produtos,
     SUM(quantidade * valor_unitario) as faturamento
 FROM vendas
-GROUP BY YEAR(data_venda), MONTH(data_venda)
+GROUP BY YEAR(data_venda), MONTH(data_venda), MONTHNAME(data_venda)
 ORDER BY ano DESC, mes DESC;
