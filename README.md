@@ -133,7 +133,7 @@ A pasta `docker/` traz uma alternativa ao MySQL instalado na máquina:
 
 - `docker-compose.yaml` — sobe MySQL 8.0 (container `sellouteasytrack_db`, porta 3306) com as variáveis do `.env`;
 - `docker/.env.example` — copie para `docker/.env` e preencha `DB_PASSWORD` (o `.env` está no `.gitignore`; nunca comite valores reais);
-- `docker/init.sql` — cria a tabela `vendas` na primeira subida do container.
+- `docker/init.sql` — cria a tabela `vendas` (mesmo esquema do `SellOutEasyTrack_SQL.sql`), o seed com 10 registros e as 2 views, na primeira subida do container.
 
 ```bash
 cp docker/.env.example docker/.env   # preencha DB_PASSWORD
@@ -144,7 +144,7 @@ docker compose -f docker/docker-compose.yaml up -d
 >
 > ⚠️ Divergências conhecidas (não corrigidas nesta rodada — precisam de decisão da equipe):
 >
-> 1. O `docker/init.sql` cria a tabela `vendas` com um esquema **diferente** do script versionado `SellOutEasyTrack_SQL.sql` (colunas `valor`, `cliente`, `metodo_pagamento`, `status_venda` e `origem`, em vez de `quantidade`, `valor_unitario` etc.). Alinhar os dois esquemas — ou apontar o compose para o script versionado — é pendência.
+> 1. ✅ Esquema alinhado (branch `fix/hermes-linkedin`): o `docker/init.sql` foi reescrito a partir do `SellOutEasyTrack_SQL.sql` — mesma tabela `vendas` (`quantidade`, `valor_unitario`), os 10 registros de exemplo e as 2 views. Sem `USE` fixo e sem criar usuário: o banco e o usuário são os do compose (`MYSQL_DATABASE` / `MYSQL_USER`). As procedures do script versionado não entram no `init.sql` (blocos `DELIMITER` não são seguros no init do container) e continuam disponíveis no script versionado para uso manual.
 > 2. O compose lê o `.env` de dentro de `docker/` (`env_file: ./.env`, resolvido em relação à pasta `docker/`), não o `.env` da raiz do projeto citado no passo 2 acima. Se você usa o Docker, preencha o `docker/.env`.
 
 ## ⚠️ Limitações conhecidas
