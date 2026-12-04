@@ -54,195 +54,11 @@ Certifique-se de ter os seguintes softwares instalados e configurados:
 ### Configuração do Banco de Dados
 
 1.  **Execute o Script SQL:**
-    O projeto inclui um script SQL completo para configurar o banco de dados. Abra seu cliente MySQL (MySQL Workbench, DBeaver, linha de comando, etc.) e execute o conteúdo do arquivo `SellOutEasyTrack_SQL.sql` (que foi fornecido como `pasted_content.txt`):
-    ```sql
-    -- Conteúdo do arquivo pasted_content.txt (renomeie para SellOutEasyTrack_SQL.sql)
-    -- ===============================================
-    -- SCRIPT COMPLETO DE CONFIGURAÇÃO DO MYSQL
-    -- SellOut EasyTrack - Versão 2.0
-    -- ===============================================
-
-    -- Remove database se já existir (cuidado em produção!)
-    DROP DATABASE IF EXISTS SellOutEasyTrack_SQL;
-
-    -- Cria o database com configurações otimizadas
-    CREATE DATABASE SellOutEasyTrack_SQL 
-    CHARACTER SET utf8mb4 
-    COLLATE utf8mb4_unicode_ci;
-
-    -- Usar o database
-    USE SellOutEasyTrack_SQL;
-
-    -- ===============================================
-    -- CRIAÇÃO DA TABELA VENDAS (OTIMIZADA)
-    -- ===============================================
-
-    CREATE TABLE vendas (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        produto VARCHAR(100) NOT NULL,
-        quantidade INT NOT NULL CHECK (quantidade > 0),
-        valor_unitario DECIMAL(10,2) NOT NULL CHECK (valor_unitario > 0),
-        data_venda DATE NOT NULL DEFAULT (CURRENT_DATE),
-        data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        
-        -- Índices para melhor performance
-        INDEX idx_produto (produto),
-        INDEX idx_data_venda (data_venda),
-        INDEX idx_produto_data (produto, data_venda)
-    ) ENGINE=InnoDB 
-      CHARACTER SET utf8mb4 
-      COLLATE utf8mb4_unicode_ci
-      COMMENT=\'Tabela de vendas do sistema SellOut EasyTrack\';
-
-    -- ===============================================
-    -- CRIAÇÃO DE USUÁRIO ESPECÍFICO (RECOMENDADO)
-    -- ===============================================
-
-    -- Remove usuário se já existir
-    DROP USER IF EXISTS \'sellout_user\'@\'localhost\';
-
-    -- Cria usuário específico para a aplicação
-    -- A senha NÃO fica no repositório: use a mesma que você colocou em DB_PASSWORD no .env
-    CREATE USER \'sellout_user\'@\'localhost\' IDENTIFIED BY \'COLOQUE_AQUI_A_SENHA_DO_ENV\';
-
-    -- Concede privilégios específicos
-    GRANT SELECT, INSERT, UPDATE, DELETE ON SellOutEasyTrack_SQL.* TO \'sellout_user\'@\'localhost\';
-
-    -- Aplica as mudanças
-    FLUSH PRIVILEGES;
-
-    -- ===============================================
-    -- DADOS DE EXEMPLO PARA TESTE
-    -- ===============================================
-
-    INSERT INTO vendas (produto, quantidade, valor_unitario, data_venda) VALUES
-    (\'Notebook Dell\', 2, 2500.00, \'2024-01-15\'),
-    (\'Mouse Logitech\', 5, 85.50, \'2024-01-16\'),
-    (\'Teclado Mecânico\', 3, 320.00, \'2024-01-17\'),
-    (\'Monitor 24\"\', 1, 899.99, \'2024-01-18\'),
-    (\'Smartphone Samsung\', 4, 1200.00, \'2024-01-19\'),
-    (\'Tablet Apple\', 2, 2800.00, \'2024-01-20\'),
-    (\'Fone Bluetooth\', 8, 150.00, \'2024-01-21\'),
-    (\'Carregador USB-C\', 10, 45.90, \'2024-01-22\'),
-    (\'SSD 1TB\', 3, 480.00, \'2024-01-23\'),
-    (\'Webcam HD\', 6, 220.00, \'2024-01-24\');
-
-    -- ===============================================
-    -- VIEWS ÚTEIS PARA RELATÓRIOS
-    -- ===============================================
-
-    -- View para produtos mais vendidos
-    CREATE VIEW vw_produtos_mais_vendidos AS
-    SELECT 
-        produto,
-        SUM(quantidade) as total_quantidade,
-        SUM(quantidade * valor_unitario) as total_vendas,
-        AVG(valor_unitario) as preco_medio,
-        COUNT(*) as numero_vendas
-    FROM vendas 
-    GROUP BY produto 
-    ORDER BY total_quantidade DESC;
-
-    -- View para vendas mensais
-    CREATE VIEW vw_vendas_mensais AS
-    SELECT 
-        YEAR(data_venda) as ano,
-        MONTH(data_venda) as mes,
-        MONTHNAME(data_venda) as nome_mes,
-        COUNT(*) as total_vendas,
-        SUM(quantidade) as total_produtos,
-        SUM(quantidade * valor_unitario) as faturamento
-    FROM vendas 
-    GROUP BY YEAR(data_venda), MONTH(data_venda)
-    ORDER BY ano DESC, mes DESC;
-
-    -- ===============================================
-    -- PROCEDURES ÚTEIS
-    -- ===============================================
-
-    DELIMITER //
-
-    -- Procedure para calcular estatísticas gerais
-    CREATE PROCEDURE sp_estatisticas_gerais()
-    BEGIN
-        SELECT 
-            COUNT(*) as total_vendas,
-            SUM(quantidade) as total_produtos_vendidos,
-            SUM(quantidade * valor_unitario) as faturamento_total,
-            AVG(quantidade * valor_unitario) as ticket_medio,
-            MIN(data_venda) as primeira_venda,
-            MAX(data_venda) as ultima_venda
-        FROM vendas;
-    END //
-
-    -- Procedure para limpeza de dados antigos (se necessário)
-    CREATE PROCEDURE sp_limpar_vendas_antigas(IN dias_antigos INT)
-    BEGIN
-        DELETE FROM vendas 
-        WHERE data_venda < DATE_SUB(CURDATE(), INTERVAL dias_antigos DAY);
-        
-        SELECT ROW_COUNT() as registros_removidos;
-    END //
-
-    DELIMITER ;
-
-    -- ===============================================
-    -- VERIFICAÇÕES E TESTES
-    -- ===============================================
-
-    -- Verificar se a tabela foi criada corretamente
-    DESCRIBE vendas;
-
-    -- Verificar dados inseridos
-    SELECT COUNT(*) as total_registros FROM vendas;
-
-    -- Testar view de produtos mais vendidos
-    SELECT * FROM vw_produtos_mais_vendidos LIMIT 5;
-
-    -- Testar procedure de estatísticas
-    CALL sp_estatisticas_gerais();
-
-    -- ===============================================
-    -- INFORMAÇÕES DE CONEXÃO PARA O JAVA
-    -- ===============================================
-
-    /*
-    CONFIGURAÇÃO PARA DBConnection.java (lê do .env, nada de senha no código):
-
-    DB_URL=jdbc:mysql://localhost:3306/SellOutEasyTrack_SQL?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
-    DB_USER=sellout_user
-    DB_PASSWORD=<a mesma senha que você usou no CREATE USER acima>
-
-    Copie `.env.example` para `.env` na raiz do projeto e preencha. O `.env` está no .gitignore.
-    */
-
-    -- ===============================================
-    -- COMANDOS DE VERIFICAÇÃO PARA TROUBLESHOOTING
-    -- ===============================================
-
-    -- Verificar usuários criados
-    SELECT User, Host FROM mysql.user WHERE User IN (\'sellout_user\', \'root\');
-
-    -- Verificar privilégios do usuário
-    SHOW GRANTS FOR \'sellout_user\'@\'localhost\';
-
-    -- Verificar status da conexão
-    SHOW STATUS LIKE \'Connections\';
-
-    -- Verificar configurações do servidor
-    SHOW VARIABLES LIKE \'port\';
-    SHOW VARIABLES LIKE \'socket\';
-
-    -- ===============================================
-    -- SCRIPT CONCLUÍDO COM SUCESSO!
-    -- ===============================================
-
-    SELECT \'DATABASE CONFIGURADO COM SUCESSO!\' as status,
-           \'sellout_user criado\' as usuario,
-           \'Dados de exemplo inseridos\' as dados,
-           \'Views e procedures criadas\' as recursos;
+    O projeto inclui um script SQL completo para configurar o banco de dados, versionado no arquivo [`SellOutEasyTrack_SQL.sql`](SellOutEasyTrack_SQL.sql). Abra seu cliente MySQL (MySQL Workbench, DBeaver, linha de comando, etc.) e execute o conteúdo desse arquivo:
+    ```bash
+    mysql -u root -p < SellOutEasyTrack_SQL.sql
     ```
+    (Ou execute o conteúdo do arquivo pelo seu cliente MySQL.)
     Este script irá criar o banco de dados `SellOutEasyTrack_SQL`, a tabela `vendas`, um usuário `sellout_user` (com a senha que você definir no `.env`) e conceder as permissões necessárias. Ele também insere dados de exemplo e cria views e procedures úteis.
 
 2.  **Configure as Credenciais do Banco de Dados no `.env`:**
@@ -273,9 +89,9 @@ Certifique-se de ter os seguintes softwares instalados e configurados:
 ### Compilação e Execução
 
 1.  **Navegue até o Diretório do Projeto:**
-    Abra seu terminal ou prompt de comando e navegue até o diretório raiz do projeto `Asteria` (onde o arquivo `pom.xml` está localizado):
+    Abra seu terminal ou prompt de comando e navegue até o diretório raiz do projeto `SellOutEasyTrack` (onde o arquivo `pom.xml` está localizado):
     ```bash
-    cd /caminho/para/o/seu/projeto/Asteria
+    cd /caminho/para/o/seu/projeto/SellOutEasyTrack
     ```
 
 2.  **Compile o Projeto com Maven:**
@@ -296,9 +112,46 @@ Certifique-se de ter os seguintes softwares instalados e configurados:
     ```
     (O nome exato do arquivo JAR pode variar ligeiramente dependendo da versão e do `artifactId` configurado no `pom.xml`)
 
-Com esses passos, a aplicação Asteria estará pronta para ser utilizada em seu ambiente local.
+Com esses passos, a aplicação SellOut EasyTrack estará pronta para ser utilizada em seu ambiente local.
 
+## 📦 Executável Windows (.exe)
 
+Na raiz do repositório há dois binários pré-compilados com o Launch4j a partir de `config.xml`:
+
+- `SellOutEasyTrack.exe` (cerca de 8,4 MB) — versão normal;
+- `SellOutEasyTrack_debug.exe` (cerca de 8,4 MB) — versão de depuração.
+
+A página `index.html` oferece o `SellOutEasyTrack.exe` para download (botões "Baixar Agora").
+
+**Recomendação para uma rodada futura:** remover os dois `.exe` do repositório e distribuir o executável pelas Releases do GitHub, gerado por CI a partir do `mvn package`. **Nesta rodada os arquivos não foram apagados.**
+
+> Atenção: o `config.xml` atual aponta para caminhos absolutos da máquina de quem gerou o `.exe` (por exemplo, `/home/kevin/Work/fiap/SellOutEasyTrack/...` para o JAR, o `.exe` de saída e o `icon.ico`). Por isso o executável **não é reproduzível** a partir de um clone limpo sem ajustar esses caminhos para caminhos relativos. Corrigir isso faz parte da mesma rodada futura.
+
+## 🐳 Banco de dados com Docker
+
+A pasta `docker/` traz uma alternativa ao MySQL instalado na máquina:
+
+- `docker-compose.yaml` — sobe MySQL 8.0 (container `sellouteasytrack_db`, porta 3306) com as variáveis do `.env`;
+- `docker/.env.example` — copie para `docker/.env` e preencha `DB_PASSWORD` (o `.env` está no `.gitignore`; nunca comite valores reais);
+- `docker/init.sql` — cria a tabela `vendas` (mesmo esquema do `SellOutEasyTrack_SQL.sql`), o seed com 10 registros e as 2 views, na primeira subida do container.
+
+```bash
+cp docker/.env.example docker/.env   # preencha DB_PASSWORD
+docker compose -f docker/docker-compose.yaml up -d
+```
+
+> ✅ Correção aplicada (branch `fix/hermes-linkedin`): o `docker-compose.yaml` agora monta o arquivo `./init.sql:/docker-entrypoint-initdb.d/init.sql` — não existe pasta `docker/init/`, então o mount anterior (`./init:/docker-entrypoint-initdb.d`) nunca executava o script e o banco subia vazio. Com a correção, o `init.sql` roda na primeira subida do container.
+>
+> ⚠️ Divergências conhecidas (não corrigidas nesta rodada — precisam de decisão da equipe):
+>
+> 1. ✅ Esquema alinhado (branch `fix/hermes-linkedin`): o `docker/init.sql` foi reescrito a partir do `SellOutEasyTrack_SQL.sql` — mesma tabela `vendas` (`quantidade`, `valor_unitario`), os 10 registros de exemplo e as 2 views. Sem `USE` fixo e sem criar usuário: o banco e o usuário são os do compose (`MYSQL_DATABASE` / `MYSQL_USER`). As procedures do script versionado não entram no `init.sql` (blocos `DELIMITER` não são seguros no init do container) e continuam disponíveis no script versionado para uso manual.
+> 2. O compose lê o `.env` de dentro de `docker/` (`env_file: ./.env`, resolvido em relação à pasta `docker/`), não o `.env` da raiz do projeto citado no passo 2 acima. Se você usa o Docker, preencha o `docker/.env`.
+
+## ⚠️ Limitações conhecidas
+
+- **Sem testes automatizados no momento:** o README cita JUnit 5, mas não há nenhum teste em `src/` (nenhuma anotação `@Test` encontrada na branch `main`). Rodar `mvn test` não executa testes. Adicionar testes é pendência para uma próxima rodada.
+- **Fotos da equipe (`Profile-pictures/`):** as 5 fotos foram apagadas (PR de segurança #9, incorporado nesta branch) e as tags `<img>` da seção "A Equipe por Trás do SellOut EasyTrack" no `index.html` foram substituídas por círculos neutros com as iniciais de cada membro (AF, AC, KB, RA, YK) — sem foto de pessoa e sem imagem externa. Para voltar a exibir fotos, a equipe precisa fornecer novas imagens e atualizar as tags.
+- **Script SQL versionado:** o arquivo `SellOutEasyTrack_SQL.sql` foi criado nesta rodada a partir do bloco SQL que estava colado no README, com normalização de formatação (remoção da indentação da lista, troca dos escapes `\'`/`\"` — artefatos da colagem — por aspas simples/duplas, e cabeçalho próprio). O conteúdo (banco, tabela, usuário, dados de exemplo, views e procedures) é o mesmo do README.
 
 
 ## 🤝 Autores
