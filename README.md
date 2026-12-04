@@ -140,16 +140,17 @@ cp docker/.env.example docker/.env   # preencha DB_PASSWORD
 docker compose -f docker/docker-compose.yaml up -d
 ```
 
+> ✅ Correção aplicada (branch `fix/hermes-linkedin`): o `docker-compose.yaml` agora monta o arquivo `./init.sql:/docker-entrypoint-initdb.d/init.sql` — não existe pasta `docker/init/`, então o mount anterior (`./init:/docker-entrypoint-initdb.d`) nunca executava o script e o banco subia vazio. Com a correção, o `init.sql` roda na primeira subida do container.
+>
 > ⚠️ Divergências conhecidas (não corrigidas nesta rodada — precisam de decisão da equipe):
 >
-> 1. O `docker-compose.yaml` monta `./init:/docker-entrypoint-initdb.d`, mas **não existe** uma pasta `docker/init/` — o arquivo presente é `docker/init.sql`. Com isso, o `init.sql` **não é executado** na subida do container; o banco é criado vazio (só com o `MYSQL_DATABASE` do `.env`).
-> 2. O `docker/init.sql` cria a tabela `vendas` com um esquema **diferente** do script versionado `SellOutEasyTrack_SQL.sql` (colunas `valor`, `cliente`, `metodo_pagamento`, `status_venda` e `origem`, em vez de `quantidade`, `valor_unitario` etc.). Alinhar os dois esquemas — ou apontar o compose para o script versionado — é pendência.
-> 3. O compose lê o `.env` de dentro de `docker/` (`env_file: ./.env`, resolvido em relação à pasta `docker/`), não o `.env` da raiz do projeto citado no passo 2 acima. Se você usa o Docker, preencha o `docker/.env`.
+> 1. O `docker/init.sql` cria a tabela `vendas` com um esquema **diferente** do script versionado `SellOutEasyTrack_SQL.sql` (colunas `valor`, `cliente`, `metodo_pagamento`, `status_venda` e `origem`, em vez de `quantidade`, `valor_unitario` etc.). Alinhar os dois esquemas — ou apontar o compose para o script versionado — é pendência.
+> 2. O compose lê o `.env` de dentro de `docker/` (`env_file: ./.env`, resolvido em relação à pasta `docker/`), não o `.env` da raiz do projeto citado no passo 2 acima. Se você usa o Docker, preencha o `docker/.env`.
 
 ## ⚠️ Limitações conhecidas
 
 - **Sem testes automatizados no momento:** o README cita JUnit 5, mas não há nenhum teste em `src/` (nenhuma anotação `@Test` encontrada na branch `main`). Rodar `mvn test` não executa testes. Adicionar testes é pendência para uma próxima rodada.
-- **Fotos da equipe (`Profile-pictures/`):** o PR de segurança #9 (branch `fix/seguranca-linkedin`) apaga as 5 fotos dessa pasta. Verificado nesta rodada: a página `index.html` referencia as 5 fotos (`./Profile-pictures/andre.jpg`, `arthur.jpeg`, `kevin.jpeg`, `roger.jpg` e `yasmin.jpeg`, na seção "A Equipe por Trás do SellOut EasyTrack"). Após o merge do #9, essas imagens ficarão quebradas na página até que as tags `<img>` sejam substituídas (por exemplo, por iniciais ou avatar genérico). Essa adaptação é pendência registrada no PR desta rodada, sem duplicar a correção do #9.
+- **Fotos da equipe (`Profile-pictures/`):** as 5 fotos foram apagadas (PR de segurança #9, incorporado nesta branch) e as tags `<img>` da seção "A Equipe por Trás do SellOut EasyTrack" no `index.html` foram substituídas por círculos neutros com as iniciais de cada membro (AF, AC, KB, RA, YK) — sem foto de pessoa e sem imagem externa. Para voltar a exibir fotos, a equipe precisa fornecer novas imagens e atualizar as tags.
 - **Script SQL versionado:** o arquivo `SellOutEasyTrack_SQL.sql` foi criado nesta rodada a partir do bloco SQL que estava colado no README, com normalização de formatação (remoção da indentação da lista, troca dos escapes `\'`/`\"` — artefatos da colagem — por aspas simples/duplas, e cabeçalho próprio). O conteúdo (banco, tabela, usuário, dados de exemplo, views e procedures) é o mesmo do README.
 
 
